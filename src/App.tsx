@@ -23,6 +23,7 @@ import VisitorCounter from './components/VisitorCounter';
 import EasterEggs from './components/EasterEggs';
 import Confetti from './components/Confetti';
 import SpotifyPlayer from './components/SpotifyPlayer';
+import MarqueeStrip from './components/MarqueeStrip';
 
 function App() {
   const [showConfetti, setShowConfetti] = useState(false);
@@ -63,6 +64,10 @@ function App() {
         <FloatingNav />
         
         <HeroSection />
+        
+        {/* Tech Stack Marquee Strip */}
+        <MarqueeStrip />
+        
         <AboutSection />
         <SkillsSection />
         <TimelineSection />

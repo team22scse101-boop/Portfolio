@@ -21,7 +21,7 @@ const ResponsibilitySection: React.FC = () => {
     {
       title: 'Senior Member',
       organization: 'CyberCellGU',
-      description: 'Cyber Security Club at Galgotias University - Leading initiatives in cybersecurity awareness and education',
+      description: 'Cyber Security Club at Galgotias University (2023–2025) — Conducted cybersecurity awareness sessions and contributed to technical initiatives focused on digital safety and best practices.',
       responsibilities: [
         'Leading cybersecurity awareness initiatives and workshops',
         'Organizing security seminars and CTF competitions',
@@ -35,7 +35,7 @@ const ResponsibilitySection: React.FC = () => {
     {
       title: 'Student Placement Coordinator',
       organization: 'School of CSE, Galgotias University',
-      description: 'Facilitating career opportunities and placement support for CSE students',
+      description: 'School of CSE, Galgotias University (2024–Present) — Coordinated placement-related communication, student outreach, and employer interactions to support campus recruitment activities.',
       responsibilities: [
         'Coordinating with companies for placement drives',
         'Organizing pre-placement training sessions',

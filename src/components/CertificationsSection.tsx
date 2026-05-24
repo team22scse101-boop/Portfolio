@@ -25,10 +25,10 @@ const CertificationsSection: React.FC = () => {
       title: 'Reliance Foundation Scholarship',
       organization: 'Reliance Foundation',
       amount: '₹2,00,000 Grant',
-      year: '2025',
+      year: '2023',
       icon: Trophy,
       gradient: 'from-yellow-500 via-amber-500 to-orange-500',
-      description: 'Prestigious scholarship awarded for academic excellence, leadership, and innovation potential',
+      description: 'Prestigious scholarship awarded to top 5,000 students nationwide for academic excellence, leadership, and innovation potential',
       logo: '🏆',
       featured: true
     },
@@ -76,7 +76,7 @@ const CertificationsSection: React.FC = () => {
       year: '2025',
       icon: Award,
       gradient: 'from-pink-500 via-rose-500 to-red-500',
-      description: 'First place in national-level group research competition on human rights',
+      description: 'First Place in national-level group research presentation on "Legal Protection for Human Rights Defenders in India"',
       logo: '🥇'
     }
   ];

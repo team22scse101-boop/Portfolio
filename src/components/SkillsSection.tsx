@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  SiCplusplus, 
   SiJavascript, 
   SiHtml5, 
   SiCss3, 
@@ -11,8 +10,9 @@ import {
   SiMongodb,
   SiLinux,
   SiNodedotjs,
-  SiTypescript,
-  SiPython
+  SiPython,
+  SiFlask,
+  SiMysql,
 } from 'react-icons/si';
 import { 
   Shield, 
@@ -22,9 +22,14 @@ import {
   Server,
   Monitor,
   Brain,
-  Zap
+  Zap,
+  MessageSquare,
+  Clock,
+  Target,
+  Lightbulb,
 } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
+import GlowCard from './GlowCard';
 
 interface SkillItem {
   name: string;
@@ -48,32 +53,33 @@ const SkillsSection: React.FC = () => {
       color: "cyan",
       gradient: "from-cyan-500 to-blue-600",
       skills: [
-        { name: "C++", icon: SiCplusplus, color: "#00599C", level: 85 },
+        { name: "Python", icon: SiPython, color: "#3776AB", level: 85 },
         { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", level: 90 },
-        { name: "TypeScript", icon: SiTypescript, color: "#3178C6", level: 80 },
-        { name: "Python", icon: SiPython, color: "#3776AB", level: 75 },
+        { name: "SQL", icon: SiMysql, color: "#4479A1", level: 80 },
       ]
     },
     {
-      title: "Frontend Development",
+      title: "Frameworks & Frontend",
       color: "purple",
       gradient: "from-purple-500 to-pink-600",
       skills: [
+        { name: "Flask", icon: SiFlask, color: "#000000", level: 80 },
         { name: "React.js", icon: SiReact, color: "#61DAFB", level: 90 },
         { name: "HTML5", icon: SiHtml5, color: "#E34F26", level: 95 },
         { name: "CSS3", icon: SiCss3, color: "#1572B6", level: 90 },
-        { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", level: 85 },
       ]
     },
     {
-      title: "Backend & Tools",
+      title: "Tools & Platforms",
       color: "green",
       gradient: "from-green-500 to-emerald-600",
       skills: [
+        { name: "GIT", icon: SiGit, color: "#F05032", level: 85 },
+        { name: "MySQL", icon: SiMysql, color: "#4479A1", level: 80 },
         { name: "Node.js", icon: SiNodedotjs, color: "#339933", level: 80 },
         { name: "MongoDB", icon: SiMongodb, color: "#47A248", level: 75 },
-        { name: "Git", icon: SiGit, color: "#F05032", level: 85 },
         { name: "Linux", icon: SiLinux, color: "#FCC624", level: 80 },
+        { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", level: 85 },
       ]
     },
     {
@@ -94,8 +100,10 @@ const SkillsSection: React.FC = () => {
       skills: [
         { name: "Leadership", icon: Users, color: "#eab308", level: 90 },
         { name: "Problem Solving", icon: Brain, color: "#a855f7", level: 95 },
-        { name: "Teamwork", icon: Heart, color: "#ec4899", level: 90 },
-        { name: "Adaptability", icon: Zap, color: "#22c55e", level: 85 },
+        { name: "Team Work", icon: Heart, color: "#ec4899", level: 90 },
+        { name: "Growth Mindset", icon: Lightbulb, color: "#22c55e", level: 85 },
+        { name: "Public Speaking", icon: MessageSquare, color: "#3b82f6", level: 85 },
+        { name: "Time Management", icon: Clock, color: "#f97316", level: 88 },
       ]
     }
   ];
@@ -162,63 +170,66 @@ const SkillsSection: React.FC = () => {
               <motion.div
                 key={category.title}
                 variants={categoryVariants}
-                className={`backdrop-blur-xl rounded-3xl p-8 border transition-all duration-500 ${isDark ? 'bg-gradient-to-br from-gray-800/40 to-gray-900/40 border-white/10 hover:border-white/20' : 'bg-gradient-to-br from-white/60 to-gray-50/60 border-gray-200 hover:border-gray-300 shadow-lg'}`}
               >
-                <div className="flex items-center gap-4 mb-8">
-                  <div className={`h-10 w-1.5 rounded-full bg-gradient-to-b ${category.gradient}`}></div>
-                  <h3 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                    {category.title}
-                  </h3>
-                </div>
-                
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {category.skills.map((skill, skillIndex) => {
-                    const IconComponent = skill.icon;
-                    return (
-                      <motion.div
-                        key={skill.name}
-                        variants={skillVariants}
-                        whileHover={{ 
-                          scale: 1.05, 
-                          y: -5,
-                        }}
-                        className="group relative"
-                      >
-                        <div className={`rounded-2xl p-6 border transition-all duration-300 text-center ${isDark ? 'bg-gradient-to-br from-gray-800/80 to-gray-900/80 border-white/10 hover:border-white/30' : 'bg-gradient-to-br from-white/80 to-gray-50/80 border-gray-200 hover:border-gray-400 shadow-md'}`}>
-                          <motion.div
-                            whileHover={{ rotate: 360, scale: 1.1 }}
-                            transition={{ duration: 0.6 }}
-                            className="mb-4 flex justify-center"
-                          >
-                            <div className={`p-3 rounded-xl transition-colors ${isDark ? 'bg-white/5 group-hover:bg-white/10' : 'bg-gray-100 group-hover:bg-gray-200'}`}>
-                              <IconComponent 
-                                size={36} 
-                                style={{ color: skill.color }}
-                                className="drop-shadow-lg"
-                              />
-                            </div>
-                          </motion.div>
-                          
-                          <h4 className={`font-semibold text-sm mb-3 transition-colors ${isDark ? 'text-white group-hover:text-cyan-400' : 'text-gray-900 group-hover:text-cyan-600'}`}>
-                            {skill.name}
-                          </h4>
-                          
-                          {/* Skill Level Bar */}
-                          {skill.level && (
-                            <div className={`relative h-1.5 rounded-full overflow-hidden ${isDark ? 'bg-gray-700' : 'bg-gray-300'}`}>
-                              <motion.div
-                                initial={{ width: 0 }}
-                                whileInView={{ width: `${skill.level}%` }}
-                                transition={{ duration: 1, delay: skillIndex * 0.1 }}
-                                className={`absolute h-full rounded-full bg-gradient-to-r ${category.gradient}`}
-                              />
-                            </div>
-                          )}
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
+                <GlowCard
+                  className={`backdrop-blur-xl rounded-3xl p-8 border transition-all duration-500 ${isDark ? 'bg-gradient-to-br from-gray-800/40 to-gray-900/40 border-white/10 hover:border-white/20' : 'bg-gradient-to-br from-white/60 to-gray-50/60 border-gray-200 hover:border-gray-300 shadow-lg'}`}
+                >
+                  <div className="flex items-center gap-4 mb-8">
+                    <div className={`h-10 w-1.5 rounded-full bg-gradient-to-b ${category.gradient}`}></div>
+                    <h3 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                      {category.title}
+                    </h3>
+                  </div>
+                  
+                  <div className={`grid grid-cols-2 ${category.skills.length > 4 ? 'md:grid-cols-3 lg:grid-cols-6' : 'md:grid-cols-4'} gap-4`}>
+                    {category.skills.map((skill, skillIndex) => {
+                      const IconComponent = skill.icon;
+                      return (
+                        <motion.div
+                          key={skill.name}
+                          variants={skillVariants}
+                          whileHover={{ 
+                            scale: 1.05, 
+                            y: -5,
+                          }}
+                          className="group relative"
+                        >
+                          <div className={`rounded-2xl p-6 border transition-all duration-300 text-center ${isDark ? 'bg-gradient-to-br from-gray-800/80 to-gray-900/80 border-white/10 hover:border-white/30' : 'bg-gradient-to-br from-white/80 to-gray-50/80 border-gray-200 hover:border-gray-400 shadow-md'}`}>
+                            <motion.div
+                              whileHover={{ rotate: 360, scale: 1.1 }}
+                              transition={{ duration: 0.6 }}
+                              className="mb-4 flex justify-center"
+                            >
+                              <div className={`p-3 rounded-xl transition-colors ${isDark ? 'bg-white/5 group-hover:bg-white/10' : 'bg-gray-100 group-hover:bg-gray-200'}`}>
+                                <IconComponent 
+                                  size={36} 
+                                  style={{ color: skill.color }}
+                                  className="drop-shadow-lg"
+                                />
+                              </div>
+                            </motion.div>
+                            
+                            <h4 className={`font-semibold text-sm mb-3 transition-colors ${isDark ? 'text-white group-hover:text-cyan-400' : 'text-gray-900 group-hover:text-cyan-600'}`}>
+                              {skill.name}
+                            </h4>
+                            
+                            {/* Skill Level Bar */}
+                            {skill.level && (
+                              <div className={`relative h-1.5 rounded-full overflow-hidden ${isDark ? 'bg-gray-700' : 'bg-gray-300'}`}>
+                                <motion.div
+                                  initial={{ width: 0 }}
+                                  whileInView={{ width: `${skill.level}%` }}
+                                  transition={{ duration: 1, delay: skillIndex * 0.1 }}
+                                  className={`absolute h-full rounded-full bg-gradient-to-r ${category.gradient}`}
+                                />
+                              </div>
+                            )}
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </GlowCard>
               </motion.div>
             ))}
           </div>

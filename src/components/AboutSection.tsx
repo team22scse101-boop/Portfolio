@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, GraduationCap, Award, Briefcase, Star, Trophy } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
+import AnimatedCounter from './AnimatedCounter';
 
 const AboutSection: React.FC = () => {
   const { theme } = useTheme();
@@ -28,9 +29,9 @@ const AboutSection: React.FC = () => {
   };
 
   const stats = [
-    { label: 'CGPA', value: '8.18', icon: Award },
-    { label: 'Projects', value: '10+', icon: Briefcase },
-    { label: 'Certifications', value: '5+', icon: Star },
+    { label: 'CGPA', value: 8.21, icon: Award, decimals: 2 },
+    { label: 'Projects', value: 10, icon: Briefcase, suffix: '+', decimals: 0 },
+    { label: 'Certifications', value: 5, icon: Star, suffix: '+', decimals: 0 },
   ];
 
   return (
@@ -66,7 +67,9 @@ const AboutSection: React.FC = () => {
                 className={`backdrop-blur-xl rounded-2xl p-6 border text-center transition-all duration-300 ${isDark ? 'bg-gradient-to-br from-gray-800/80 to-gray-900/80 border-white/10 hover:border-cyan-500/50' : 'bg-gradient-to-br from-white/80 to-gray-50/80 border-gray-200 hover:border-cyan-500/50 shadow-lg'}`}
               >
                 <stat.icon className={`w-8 h-8 mx-auto mb-3 ${isDark ? 'text-cyan-400' : 'text-cyan-600'}`} />
-                <div className={`text-3xl font-bold mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>{stat.value}</div>
+                <div className={`text-3xl font-bold mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                  <AnimatedCounter target={stat.value} suffix={stat.suffix || ''} decimals={stat.decimals || 0} duration={2} />
+                </div>
                 <div className={`text-sm uppercase tracking-wider ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{stat.label}</div>
               </motion.div>
             ))}
@@ -82,7 +85,7 @@ const AboutSection: React.FC = () => {
                   </div>
                   <div>
                     <h3 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Aditya Utsav</h3>
-                    <p className={`${isDark ? 'text-cyan-400' : 'text-cyan-600'}`}>Full Stack Developer & Security Enthusiast</p>
+                    <p className={`${isDark ? 'text-cyan-400' : 'text-cyan-600'}`}>Full Stack Developer & I.T. Trainee @ NPCL</p>
                   </div>
                 </div>
                 
@@ -105,8 +108,8 @@ const AboutSection: React.FC = () => {
 
                 <p className={`leading-relaxed text-lg ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                   A passionate <span className={`font-semibold ${isDark ? 'text-cyan-400' : 'text-cyan-600'}`}>Full Stack Developer</span> and <span className={`font-semibold ${isDark ? 'text-purple-400' : 'text-purple-600'}`}>Cybersecurity Enthusiast</span> currently 
-                  pursuing B.Tech in Computer Science Engineering at Galgotias University. Recognized as a <span className={`font-semibold ${isDark ? 'text-yellow-400' : 'text-yellow-600'}`}>Reliance Foundation Scholar</span> with 
-                  expertise in building secure, scalable web applications.
+                  pursuing B.Tech in Computer Science Engineering at Galgotias University. Recognized as a <span className={`font-semibold ${isDark ? 'text-yellow-400' : 'text-yellow-600'}`}>Reliance Foundation Scholar</span> (Top 5,000 nationwide). 
+                  Currently working as an <span className={`font-semibold ${isDark ? 'text-green-400' : 'text-green-600'}`}>I.T. Trainee at NPCL (RP Sanjiv Goenka Group)</span>, building Consumer 360 dashboards with Flask, Python, and ARIMA time series analysis.
                 </p>
               </div>
             </motion.div>
@@ -129,7 +132,7 @@ const AboutSection: React.FC = () => {
                       <h4 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>B.Tech in Computer Science</h4>
                       <p className={`${isDark ? 'text-cyan-400' : 'text-cyan-600'}`}>Galgotias University</p>
                     </div>
-                    <span className={`px-4 py-2 rounded-full font-bold text-lg ${isDark ? 'bg-cyan-500/20 text-cyan-400' : 'bg-cyan-500/20 text-cyan-700'}`}>8.18 CGPA</span>
+                    <span className={`px-4 py-2 rounded-full font-bold text-lg ${isDark ? 'bg-cyan-500/20 text-cyan-400' : 'bg-cyan-500/20 text-cyan-700'}`}>8.21 CGPA</span>
                   </div>
                   <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>2022 – 2026 (Expected)</p>
                 </motion.div>

@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, Sparkles, Award, Shield, Code2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ChevronDown, Sparkles, Award, Shield, Code2, Briefcase } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
+import ParticleField from './ParticleField';
+import MagneticButton from './MagneticButton';
 
 const HeroSection: React.FC = () => {
   const [displayText, setDisplayText] = useState('');
@@ -14,6 +17,7 @@ const HeroSection: React.FC = () => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const roles = [
     "Full Stack Developer",
+    "I.T. Trainee @ NPCL",
     "Cybersecurity Enthusiast",
     "Problem Solver",
     "Tech Innovator",
@@ -70,26 +74,76 @@ const HeroSection: React.FC = () => {
 
   const highlights = [
     { icon: Award, text: 'Reliance Scholar', color: 'from-yellow-400 to-orange-500' },
-    { icon: Shield, text: 'Cybersecurity Specialist', color: 'from-cyan-400 to-blue-500' },
+    { icon: Shield, text: 'Cybersecurity Enthusiast', color: 'from-cyan-400 to-blue-500' },
     { icon: Code2, text: 'Full Stack Developer', color: 'from-green-400 to-emerald-500' },
+    { icon: Briefcase, text: 'I.T. Trainee @ NPCL', color: 'from-purple-400 to-pink-500' },
   ];
+
+  // Staggered entrance
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.15, delayChildren: 0.3 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: 'easeOut' as const },
+    },
+  };
 
   return (
     <section className={`
       min-h-screen flex items-center justify-center relative px-4 transition-all duration-500 overflow-hidden
       ${isDark ? 'bg-gradient-to-br from-black via-gray-900 to-black' : 'bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50'}
     `}>
-      {/* Animated Background Elements */}
+      {/* Interactive Particle Background */}
+      <ParticleField />
+
+      {/* Animated Background Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className={`absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl animate-pulse ${isDark ? 'bg-green-500/10' : 'bg-blue-400/20'}`}></div>
-        <div className={`absolute bottom-20 right-10 w-96 h-96 rounded-full blur-3xl animate-pulse delay-1000 ${isDark ? 'bg-cyan-500/10' : 'bg-purple-400/20'}`}></div>
-        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl ${isDark ? 'bg-purple-500/5' : 'bg-pink-300/10'}`}></div>
+        <motion.div
+          animate={{
+            x: [0, 30, -20, 0],
+            y: [0, -20, 30, 0],
+            scale: [1, 1.1, 0.9, 1],
+          }}
+          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+          className={`absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl ${isDark ? 'bg-green-500/10' : 'bg-blue-400/20'}`}
+        />
+        <motion.div
+          animate={{
+            x: [0, -40, 20, 0],
+            y: [0, 30, -20, 0],
+            scale: [1, 0.9, 1.1, 1],
+          }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+          className={`absolute bottom-20 right-10 w-96 h-96 rounded-full blur-3xl ${isDark ? 'bg-cyan-500/10' : 'bg-purple-400/20'}`}
+        />
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.05, 0.1, 0.05],
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl ${isDark ? 'bg-purple-500/5' : 'bg-pink-300/10'}`}
+        />
       </div>
 
-      <div className="text-center z-10 max-w-6xl mx-auto">
+      <motion.div
+        className="text-center z-10 max-w-6xl mx-auto"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         
         {/* Profile Photo with Elegant Frame */}
-        <div className="mb-10 flex justify-center">
+        <motion.div variants={itemVariants} className="mb-10 flex justify-center">
           <div className="relative group">
             {/* Rotating Border */}
             <div className={`absolute -inset-2 rounded-full bg-gradient-to-r ${isDark ? 'from-green-500 via-cyan-500 to-purple-500' : 'from-blue-500 via-purple-500 to-pink-500'} opacity-75 blur-sm group-hover:opacity-100 transition duration-500 animate-spin-slow`}></div>
@@ -112,16 +166,21 @@ const HeroSection: React.FC = () => {
             </div>
             
             {/* Status Badge */}
-            <div className={`absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold tracking-wider ${isDark ? 'bg-green-500 text-black' : 'bg-gradient-to-r from-blue-500 to-purple-500 text-white'}`}>
+            <motion.div
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+              className={`absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold tracking-wider ${isDark ? 'bg-green-500 text-black' : 'bg-gradient-to-r from-blue-500 to-purple-500 text-white'}`}
+            >
               ✨ Available for Opportunities
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Name with Gradient */}
-        <div className="mb-4">
+        {/* Name with Shimmer Gradient */}
+        <motion.div variants={itemVariants} className="mb-4">
           <h1 className={`
             text-5xl md:text-7xl lg:text-8xl font-black mb-4 transition-colors duration-300 tracking-tight
+            hero-shimmer-text
             ${isDark 
               ? 'bg-gradient-to-r from-green-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent' 
               : 'bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent'
@@ -130,12 +189,15 @@ const HeroSection: React.FC = () => {
             {displayText}
             <span className={`animate-pulse ${isDark ? 'text-green-400' : 'text-purple-500'}`}>|</span>
           </h1>
-        </div>
+        </motion.div>
 
         {/* Subtitle with Typewriter Effect */}
-        <div className={`mb-8 transition-all duration-700 ${showSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+        <motion.div
+          variants={itemVariants}
+          className={`mb-8 transition-all duration-700 ${showSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+        >
           <p className={`text-xl md:text-2xl font-light mb-3 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
-            B.Tech CSE @ Galgotias University | <span className={`font-semibold ${isDark ? 'text-cyan-400' : 'text-blue-600'}`}>8.18 CGPA</span>
+            B.Tech CSE @ Galgotias University | <span className={`font-semibold ${isDark ? 'text-cyan-400' : 'text-blue-600'}`}>8.21 CGPA</span>
           </p>
           <p className={`text-lg md:text-xl ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
             <span className={`font-semibold ${isDark ? 'text-green-400' : 'text-purple-600'}`}>
@@ -145,32 +207,40 @@ const HeroSection: React.FC = () => {
             <span className="mx-2">•</span>
             Reliance Foundation Scholar
           </p>
-        </div>
+        </motion.div>
 
         {/* Highlights Pills */}
-        <div className={`flex flex-wrap justify-center gap-3 mb-10 transition-all duration-700 delay-300 ${showSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+        <motion.div
+          variants={itemVariants}
+          className={`flex flex-wrap justify-center gap-3 mb-10 transition-all duration-700 delay-300 ${showSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+        >
           {highlights.map((item, index) => (
-            <div
+            <motion.div
               key={index}
+              whileHover={{ scale: 1.08, y: -3 }}
+              whileTap={{ scale: 0.95 }}
               className={`
                 flex items-center gap-2 px-5 py-2.5 rounded-full font-medium text-sm
                 ${isDark 
                   ? 'bg-gray-800/80 border border-gray-700 text-gray-200 hover:border-gray-500' 
                   : 'bg-white/80 border border-gray-200 text-gray-700 hover:border-gray-400 shadow-sm'
                 }
-                backdrop-blur-sm transition-all duration-300 hover:scale-105 cursor-default
+                backdrop-blur-sm transition-all duration-300 cursor-default
               `}
             >
               <item.icon size={16} className={`bg-gradient-to-r ${item.color} bg-clip-text`} />
               {item.text}
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* CTA Buttons */}
-        <div className={`flex flex-col sm:flex-row gap-4 justify-center transition-all duration-700 delay-500 ${showSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          <a
-            href="/Aditya_Utsav_Resume.pdf"
+        {/* CTA Buttons with Magnetic Effect */}
+        <motion.div
+          variants={itemVariants}
+          className={`flex flex-col sm:flex-row gap-4 justify-center transition-all duration-700 delay-500 ${showSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+        >
+          <MagneticButton
+            href="/Aditya Utsav_ 1.0.pdf"
             download="Aditya_Utsav_Resume.pdf"
             className={`
               group px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 inline-flex items-center justify-center gap-3
@@ -182,8 +252,8 @@ const HeroSection: React.FC = () => {
           >
             <Sparkles size={20} className="group-hover:animate-spin" />
             Download Resume
-          </a>
-          <button 
+          </MagneticButton>
+          <MagneticButton
             onClick={() => scrollToSection('projects')}
             className={`
               px-8 py-4 rounded-xl font-bold text-lg border-2 transition-all duration-300 hover:scale-105
@@ -194,8 +264,8 @@ const HeroSection: React.FC = () => {
             `}
           >
             View My Work
-          </button>
-          <button 
+          </MagneticButton>
+          <MagneticButton
             onClick={() => scrollToSection('contact')}
             className={`
               px-8 py-4 rounded-xl font-bold text-lg border-2 transition-all duration-300 hover:scale-105
@@ -206,12 +276,14 @@ const HeroSection: React.FC = () => {
             `}
           >
             Let's Connect
-          </button>
-        </div>
+          </MagneticButton>
+        </motion.div>
 
         {/* Scroll Indicator */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-          <div 
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
             className={`
               cursor-pointer transition-all duration-300 hover:scale-125
               ${isDark ? 'text-gray-500 hover:text-green-400' : 'text-gray-400 hover:text-purple-500'}
@@ -222,9 +294,9 @@ const HeroSection: React.FC = () => {
               <span className="text-xs uppercase tracking-widest">Scroll</span>
               <ChevronDown size={24} className="animate-bounce" />
             </div>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

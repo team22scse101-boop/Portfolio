@@ -545,3 +545,154 @@ code {
     inset 0 0 10px rgba(0, 255, 255, 0.1);
   text-shadow: 0 0 5px #00ffff;
 }
+
+/* ============================================
+   RECRUITER-ATTRACTING ANIMATIONS
+   ============================================ */
+
+/* Shimmer text animation for hero name */
+.hero-shimmer-text {
+  background-size: 200% auto;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 200% center; }
+}
+
+/* Floating animation for decorative elements */
+.float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Spotlight card - cursor-following glow */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 255, 180, 0.06),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Gradient border animation */
+@keyframes border-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-border-spin {
+  animation: border-spin 3s linear infinite;
+}
+
+/* Entrance reveal animation */
+@keyframes reveal-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.reveal-up {
+  animation: reveal-up 0.8s ease forwards;
+}
+
+/* Stagger delays for reveal animation */
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.3s; }
+.reveal-delay-4 { animation-delay: 0.4s; }
+.reveal-delay-5 { animation-delay: 0.5s; }
+
+/* Glow pulse for interactive elements */
+@keyframes glow-breathe {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 255, 180, 0.2),
+                0 0 15px rgba(0, 255, 180, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(0, 255, 180, 0.4),
+                0 0 30px rgba(0, 255, 180, 0.2);
+  }
+}
+
+.glow-breathe {
+  animation: glow-breathe 3s ease-in-out infinite;
+}
+
+/* Light theme glow */
+[data-theme="light"] .glow-breathe {
+  animation-name: glow-breathe-light;
+}
+
+@keyframes glow-breathe-light {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(120, 80, 255, 0.15),
+                0 0 15px rgba(120, 80, 255, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(120, 80, 255, 0.3),
+                0 0 30px rgba(120, 80, 255, 0.15);
+  }
+}
+
+/* Text gradient animation */
+@keyframes gradient-text-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient-text {
+  background-size: 200% auto;
+  animation: gradient-text-flow 3s ease infinite;
+}
+
+/* Magnetic hover pulse */
+@keyframes magnetic-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* Particle line connection opacity */
+@keyframes fade-in-line {
+  0% { opacity: 0; }
+  100% { opacity: 0.15; }
+}
+

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Mail, 
@@ -12,10 +12,11 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
+import emailjs from '@emailjs/browser';
 
 interface FormData {
-  user_name: string;
-  user_email: string;
+  name: string;
+  email: string;
   message: string;
 }
 
@@ -31,10 +32,22 @@ interface ContactSectionProps {
 const ContactSection: React.FC<ContactSectionProps> = ({ onSubmitSuccess }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // ==========================================
+  // EmailJS Configuration
+  // Sign up at https://www.emailjs.com/ (free tier: 200 emails/month)
+  // 1. Create an Email Service (e.g., Gmail)
+  // 2. Create an Email Template with variables: {{user_name}}, {{user_email}}, {{message}}
+  // 3. Get your Public Key from Account > General
+  // ==========================================
+  const EMAILJS_SERVICE_ID = 'service_zas10r1';   // Replace with your service ID
+  const EMAILJS_TEMPLATE_ID = 'template_os0eb4g';   // Replace with your template ID
+  const EMAILJS_PUBLIC_KEY = 'UuzWN0FOeYDsDsUff';      // Replace with your public key
 
   const [formData, setFormData] = useState<FormData>({
-    user_name: '',
-    user_email: '',
+    name: '',
+    email: '',
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -78,7 +91,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ onSubmitSuccess }) => {
     {
       name: 'GitHub',
       icon: Github,
-      href: 'https://github.com/CodingManiac11/',
+      href: 'https://github.com/team22scse101-boop/',
       color: '#333',
       bgColor: 'cyber-green'
     },
@@ -110,12 +123,21 @@ const ContactSection: React.FC<ContactSectionProps> = ({ onSubmitSuccess }) => {
     setIsSubmitting(true);
 
     try {
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      if (!formRef.current) throw new Error('Form ref not found');
+
+      // Send email via EmailJS
+      const result = await emailjs.sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        EMAILJS_PUBLIC_KEY
+      );
+
+      console.log('EmailJS Success:', result.text);
       
       setSubmitStatus({
         type: 'success',
-        message: 'Message sent successfully! I will get back to you soon.'
+        message: '✅ Message sent successfully! I will get back to you soon.'
       });
 
       // Trigger confetti celebration
@@ -124,15 +146,15 @@ const ContactSection: React.FC<ContactSectionProps> = ({ onSubmitSuccess }) => {
       }
 
       setFormData({
-        user_name: '',
-        user_email: '',
+        name: '',
+        email: '',
         message: ''
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error submitting form:', error);
       setSubmitStatus({
         type: 'error',
-        message: 'Failed to send message. Please try again later.'
+        message: `❌ Failed to send message: ${error?.text || error?.message || 'Please try again later.'}`
       });
     } finally {
       setIsSubmitting(false);
@@ -264,16 +286,16 @@ const ContactSection: React.FC<ContactSectionProps> = ({ onSubmitSuccess }) => {
                   Send a Message
                 </h3>
                 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
                   <div>
                     <label htmlFor="user_name" className={`block mb-2 font-semibold text-sm uppercase tracking-wider ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                       Full Name
                     </label>
                     <input
                       type="text"
-                      id="user_name"
-                      name="user_name"
-                      value={formData.user_name}
+                      id="name"
+                      name="name"
+                      value={formData.name}
                       onChange={handleInputChange}
                       required
                       className={`w-full px-4 py-4 border rounded-xl focus:outline-none focus:ring-2 transition-all ${isDark ? 'bg-gray-900/50 border-white/10 text-white placeholder-gray-500 focus:border-cyan-500 focus:ring-cyan-500/20' : 'bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:border-cyan-500 focus:ring-cyan-500/20'}`}
@@ -287,9 +309,9 @@ const ContactSection: React.FC<ContactSectionProps> = ({ onSubmitSuccess }) => {
                     </label>
                     <input
                       type="email"
-                      id="user_email"
-                      name="user_email"
-                      value={formData.user_email}
+                      id="email"
+                      name="email"
+                      value={formData.email}
                       onChange={handleInputChange}
                       required
                       className={`w-full px-4 py-4 border rounded-xl focus:outline-none focus:ring-2 transition-all ${isDark ? 'bg-gray-900/50 border-white/10 text-white placeholder-gray-500 focus:border-purple-500 focus:ring-purple-500/20' : 'bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:border-purple-500 focus:ring-purple-500/20'}`}

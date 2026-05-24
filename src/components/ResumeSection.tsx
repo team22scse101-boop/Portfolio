@@ -12,7 +12,7 @@ const ResumeSection: React.FC = () => {
       setIsLoading(false);
       // In a real implementation, this would trigger the actual download
       const link = document.createElement('a');
-      link.href = '/Aditya_Utsav_Resume.pdf';
+      link.href = '/Aditya Utsav_ 1.0.pdf';
       link.download = 'Aditya_Utsav_Resume.pdf';
       link.click();
     }, 1000);
@@ -20,7 +20,7 @@ const ResumeSection: React.FC = () => {
 
   const handlePreview = () => {
     // In a real implementation, this would open the PDF in a new tab
-    window.open('/Aditya_Utsav_Resume.pdf', '_blank');
+    window.open('/Aditya Utsav_ 1.0.pdf', '_blank');
   };
 
   const containerVariants = {
@@ -79,7 +79,7 @@ const ResumeSection: React.FC = () => {
                     <h3 className="text-2xl font-cyber font-bold text-white">
                       Aditya Utsav - Resume
                     </h3>
-                    <p className="text-gray-300">Frontend Developer & Cybersecurity Enthusiast</p>
+                    <p className="text-gray-300">Full Stack Developer & I.T. Trainee @ NPCL</p>
                   </div>
                 </div>
                 <div className="text-right">
@@ -97,7 +97,7 @@ const ResumeSection: React.FC = () => {
                   <div className="space-y-3">
                     <div className="flex justify-between">
                       <span className="text-gray-300">Education:</span>
-                      <span className="text-white">B.Tech CSE (8.18 CGPA)</span>
+                      <span className="text-white">B.Tech CSE (8.21 CGPA)</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-300">Experience:</span>
@@ -141,7 +141,7 @@ const ResumeSection: React.FC = () => {
               {/* PDF Embed Preview */}
               <div className="mb-8 bg-dark-card/50 rounded-lg overflow-hidden border border-white/10">
                 <iframe
-                  src="/Aditya_Utsav_Resume.pdf"
+                  src="/Aditya Utsav_ 1.0.pdf"
                   title="Resume Preview"
                   className="w-full h-[600px]"
                   style={{ border: 'none' }}
@@ -181,7 +181,7 @@ const ResumeSection: React.FC = () => {
                 </motion.button>
 
                 <motion.button
-                  onClick={() => window.open('/Aditya_Utsav_Resume.pdf', '_blank')}
+                  onClick={() => window.open('/Aditya Utsav_ 1.0.pdf', '_blank')}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="flex-1 flex items-center justify-center gap-3 py-4 px-6 border-2 border-cyber-green rounded-lg font-semibold text-cyber-green transition-all duration-300 hover:bg-cyber-green hover:text-dark-bg"
@@ -199,7 +199,7 @@ const ResumeSection: React.FC = () => {
             className="mt-8 text-center"
           >
             <p className="text-gray-400 text-sm">
-              Last updated: February 2026 • PDF format
+              Last updated: May 2026 • PDF format
             </p>
           </motion.div>
         </motion.div>

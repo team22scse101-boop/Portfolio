@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, Layers, Rocket, Zap, Globe, Users } from 'lucide-react';
-import { SiReact, SiTypescript, SiHtml5, SiCss3, SiJavascript, SiNodedotjs, SiMongodb, SiTailwindcss } from 'react-icons/si';
+import { SiReact, SiTypescript, SiHtml5, SiCss3, SiJavascript, SiNodedotjs, SiMongodb, SiTailwindcss, SiExpress, SiNginx, SiSocketdotio } from 'react-icons/si';
 import { useTheme } from '../contexts/ThemeContext';
+import GlowCard from './GlowCard';
 
 interface Technology {
   name: string;
@@ -28,49 +29,52 @@ const ProjectsSection: React.FC = () => {
     hideDemo?: boolean;
   }[] = [
     {
-      title: 'BroadbandX_CP',
-      description: 'A comprehensive broadband comparison platform built with modern web technologies. Features real-time plan comparisons, provider analytics, and user-friendly interface for finding the best internet deals.',
+      title: 'BroadbandX – SaaS Platform',
+      description: 'Full-stack SaaS platform to automate subscription management and billing workflows. Implemented secure user authentication, role-based access control, real-time usage tracking, automated invoicing, and Razorpay payment integration.',
       technologies: [
         { name: 'React', icon: SiReact, color: '#61DAFB' },
         { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
+        { name: 'Express.js', icon: SiExpress, color: '#000000' },
         { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
-        { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' }
+        { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
+        { name: 'Nginx', icon: SiNginx, color: '#009639' },
       ],
       features: [
-        'Real-time broadband plan comparison',
-        'Provider analytics dashboard',
-        'Responsive modern UI/UX',
-        'Advanced search & filtering'
+        'Subscription lifecycle management',
+        'Razorpay payment integration',
+        'Role-based access control',
+        'Health checks & structured error handling'
       ],
-      demoLink: 'https://github.com/CodingManiac11/BroadbandX_CP',
-      githubLink: 'https://github.com/CodingManiac11/BroadbandX_CP',
+      demoLink: 'https://github.com/team22scse101-boop/BroadbandX_CP',
+      githubLink: 'https://github.com/team22scse101-boop/BroadbandX_CP',
       image: '/api/placeholder/400/250',
       gradient: 'from-blue-500 via-cyan-500 to-teal-500',
       icon: Globe,
-      status: 'Featured',
+      status: 'Ongoing',
       hideDemo: true
     },
     {
-      title: 'SkillSwap Community',
-      description: 'A skill-sharing platform that connects learners and mentors. Built with full-stack technologies, featuring user authentication, skill matching algorithms, and real-time messaging.',
+      title: 'SkillSwap – Peer-to-Peer Learning',
+      description: 'Scalable full-stack platform using the MERN stack with real-time communication via Socket.IO, Google Meet API integration for virtual learning sessions, JWT auth, and automated skill-matching algorithms.',
       technologies: [
         { name: 'React', icon: SiReact, color: '#61DAFB' },
         { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
         { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
-        { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' }
+        { name: 'Socket.IO', icon: SiSocketdotio, color: '#010101' },
+        { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
       ],
       features: [
-        'User authentication & profiles',
-        'Skill matching algorithm',
-        'Real-time messaging system',
-        'Community features'
+        'Real-time messaging via Socket.IO',
+        'Google Meet API integration',
+        'JWT auth & skill-matching algorithms',
+        'Admin dashboard for moderation'
       ],
       demoLink: 'https://skillswap-aadi-community.up.railway.app/',
-      githubLink: 'https://github.com/CodingManiac11',
+      githubLink: 'https://github.com/team22scse101-boop',
       image: '/api/placeholder/400/250',
       gradient: 'from-purple-500 via-pink-500 to-rose-500',
       icon: Users,
-      status: 'In Development',
+      status: 'Jan 2026',
       hideDemo: true
     },
     {
@@ -88,11 +92,11 @@ const ProjectsSection: React.FC = () => {
         'Responsive design'
       ],
       demoLink: 'https://credit-card-validator-one.vercel.app/',
-      githubLink: 'https://github.com/CodingManiac11/Credit-Card-Validator',
+      githubLink: 'https://github.com/team22scse101-boop/Credit-Card-Validator',
       image: '/api/placeholder/400/250',
       gradient: 'from-green-500 via-emerald-500 to-teal-500',
       icon: Zap,
-      status: 'Complete'
+      status: 'Bonus'
     },
     {
       title: 'QuizNest Web App',
@@ -109,11 +113,11 @@ const ProjectsSection: React.FC = () => {
         'Multiple quiz categories'
       ],
       demoLink: 'https://quiz-nest-by-aditya-utsav.vercel.app/',
-      githubLink: 'https://github.com/CodingManiac11/Quiz_Nest',
+      githubLink: 'https://github.com/team22scse101-boop/Quiz_Nest',
       image: '/api/placeholder/400/250',
       gradient: 'from-orange-500 via-amber-500 to-yellow-500',
       icon: Rocket,
-      status: 'Complete'
+      status: 'Bonus'
     }
   ];
 
@@ -181,7 +185,8 @@ const ProjectsSection: React.FC = () => {
                     <div className="absolute top-4 right-4">
                       <span className={`px-4 py-1.5 rounded-full text-xs font-bold tracking-wider ${
                         project.status === 'Live' ? 'bg-green-500/90 text-white' :
-                        project.status === 'Featured' ? 'bg-yellow-500/90 text-black' :
+                        project.status === 'Ongoing' ? 'bg-yellow-500/90 text-black' :
+                        project.status === 'Bonus' ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white' :
                         'bg-blue-500/90 text-white'
                       }`}>
                         {project.status}

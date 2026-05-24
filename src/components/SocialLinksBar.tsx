@@ -11,7 +11,7 @@ const SocialLinksBar: React.FC = () => {
     {
       name: 'GitHub',
       icon: Github,
-      href: 'https://github.com/CodingManiac11',
+      href: 'https://github.com/team22scse101-boop',
       color: '#333',
       hoverColor: 'hover:bg-gray-800 hover:text-white',
       darkHoverColor: 'hover:bg-white hover:text-gray-900',

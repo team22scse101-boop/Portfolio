@@ -5,7 +5,6 @@ import {
   Briefcase, 
   Trophy,
   Award,
-  Shield,
   Rocket
 } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
@@ -57,32 +56,32 @@ const TimelineSection: React.FC = () => {
       type: 'education'
     },
     {
-      year: 'Nov-Dec 2024',
-      title: 'Intern @ Edunet Foundation',
-      subtitle: 'Microsoft & SAP AICTE Program',
-      description: 'Gained hands-on experience in enterprise technologies through industry collaboration',
-      icon: Briefcase,
-      gradient: 'from-purple-500 to-violet-600',
+      year: '2023',
+      title: 'Reliance Foundation Scholar',
+      subtitle: 'Top 5,000 Students Nationwide',
+      description: 'Awarded prestigious Reliance Foundation Scholarship recognizing academic excellence and innovation potential',
+      icon: Award,
+      gradient: 'from-amber-500 to-yellow-600',
       side: 'right',
-      type: 'experience'
+      type: 'achievement'
     },
     {
       year: '2025',
-      title: 'Reliance Foundation Scholar',
-      subtitle: '₹2,00,000 Grant',
-      description: 'Selected for prestigious scholarship recognizing academic excellence and innovation',
-      icon: Award,
-      gradient: 'from-amber-500 to-yellow-600',
+      title: 'NHRC Research Winner',
+      subtitle: 'First Place – Group Research',
+      description: 'First Place in NHRC Group Research Presentation on "Legal Protection for Human Rights Defenders in India"',
+      icon: Trophy,
+      gradient: 'from-pink-500 to-rose-600',
       side: 'left',
       type: 'achievement'
     },
     {
-      year: 'Jun-Jul 2025',
-      title: 'Cybersecurity Intern @ Jayadhi Limited',
-      subtitle: 'UK-Based Remote Internship',
-      description: 'Hands-on experience in network security, vulnerability assessment, and security protocols',
-      icon: Shield,
-      gradient: 'from-red-500 to-rose-600',
+      year: 'March 2026 – Present',
+      title: 'I.T. Trainee @ NPCL (RP Sanjiv Goenka Group)',
+      subtitle: 'On-Site Internship',
+      description: 'Designed and developed Consumer 360 dashboard using Flask API, HTML, CSS, and JavaScript. Utilized Python (Pandas, NumPy) and ARIMA for time series analysis; worked with Rasa for conversational AI.',
+      icon: Briefcase,
+      gradient: 'from-purple-500 to-violet-600',
       side: 'right',
       type: 'experience'
     },

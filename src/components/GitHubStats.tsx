@@ -21,7 +21,7 @@ interface GitHubUser {
 const GitHubStats: React.FC = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const username = 'CodingManiac11';
+  const username = 'team22scse101-boop';
 
   const [userData, setUserData] = useState<GitHubUser | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);

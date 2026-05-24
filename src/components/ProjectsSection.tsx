@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Github, Layers, Rocket, Zap, Globe, Users } from 'lucide-react';
 import { SiReact, SiTypescript, SiHtml5, SiCss3, SiJavascript, SiNodedotjs, SiMongodb, SiTailwindcss, SiExpress, SiNginx, SiSocketdotio } from 'react-icons/si';
 import { useTheme } from '../contexts/ThemeContext';
-import GlowCard from './GlowCard';
 
 interface Technology {
   name: string;

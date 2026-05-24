@@ -22,10 +22,8 @@ import {
   Server,
   Monitor,
   Brain,
-  Zap,
   MessageSquare,
   Clock,
-  Target,
   Lightbulb,
 } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
